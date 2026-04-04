@@ -1,0 +1,369 @@
+/* ── Palette ─────────────────────────────────────────────────────
+   Café Noir:    #4C3D19  (darkest — headings, strong text)
+   Kombu Green:  #354024  (dark green — button, chart line, accents)
+   Moss Green:   #889063  (mid — labels, muted text, axes)
+   Tan:          #CFBB99  (warm neutral — borders, dividers)
+   Bone:         #E5D7C4  (light — card/panel background)
+   Parchment:    #F2E8D9  (lightest — page background)
+────────────────────────────────────────────────────────────────── */
+
+/* ── Reset & base ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #354024;
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+    max-width: 100%;
+    padding: 0;
+    text-align: left;
+}
+
+/* ── Full-screen layout ──────────────────────────────────────────── */
+.page {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    min-height: 100vh;
+}
+
+/* ── Left panel ──────────────────────────────────────────────────── */
+.panel-left {
+    background: #E5D7C4;
+    border-right: 2px solid #CFBB99;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow-y: auto;
+}
+
+.panel-header {
+    padding: 40px 32px 28px;
+    border-bottom: 1.5px solid #CFBB99;
+}
+
+.panel-eyebrow {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #889063;
+    margin-bottom: 10px;
+    font-family: Georgia, serif;
+}
+
+.panel-title {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #4C3D19;
+    margin-bottom: 12px;
+    line-height: 1.1;
+}
+
+.panel-desc {
+    font-size: 13px;
+    color: #889063;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.panel-controls {
+    padding: 28px 32px;
+    border-bottom: 1.5px solid #CFBB99;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* ── Sliders ─────────────────────────────────────────────────────── */
+.slider-group {
+    margin-bottom: 24px;
+}
+
+.slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.slider-label {
+    font-size: 13px;
+    color: #4C3D19;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-style: italic;
+}
+
+.slider-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #354024;
+    font-family: Georgia, serif;
+    min-width: 48px;
+    text-align: right;
+}
+
+.slider-input {
+    width: 100%;
+    accent-color: #354024;
+    height: 4px;
+    cursor: pointer;
+}
+
+.slider-range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: 10px;
+    color: #CFBB99;
+    font-family: Georgia, serif;
+}
+
+/* ── Run button ──────────────────────────────────────────────────── */
+.run-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    background: #354024;
+    color: #E5D7C4;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.run-btn:hover { background: #4C3D19; }
+.run-btn:active { transform: scale(0.98); }
+
+/* ── Stats panel ─────────────────────────────────────────────────── */
+.stats-panel {
+    padding: 28px 32px;
+    flex: 1;
+}
+
+.stats-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #889063;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat {
+    background: #F2E8D9;
+    border: 1px solid #CFBB99;
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: #889063;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    font-style: italic;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.stat-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: #4C3D19;
+    font-family: Georgia, serif;
+}
+
+/* ── Info tooltip ────────────────────────────────────────────────── */
+.info-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.info-btn {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid #889063;
+    background: transparent;
+    color: #889063;
+    font-size: 10px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+}
+
+.info-btn:hover {
+    background: #889063;
+    color: #E5D7C4;
+}
+
+.info-popup {
+    position: absolute;
+    left: 22px;
+    top: -4px;
+    width: 220px;
+    background: #4C3D19;
+    color: #E5D7C4;
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 10px 13px;
+    border-radius: 8px;
+    z-index: 100;
+    font-style: normal;
+    font-weight: 400;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    pointer-events: none;
+}
+
+/* ── Right panel ─────────────────────────────────────────────────── */
+.panel-right {
+    background: #F2E8D9;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 48px 32px;
+    min-height: 100vh;
+}
+
+.chart-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    flex-shrink: 0;
+}
+
+.chart-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #4C3D19;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+}
+
+.chart-subtitle {
+    font-size: 12px;
+    color: #889063;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* ── Outcome badge ───────────────────────────────────────────────── */
+.outcome-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-family: Georgia, serif;
+}
+
+.result-fixed   { background: rgba(53, 64, 36, 0.12); color: #354024; border: 1.5px solid rgba(53,64,36,0.3); }
+.result-lost    { background: rgba(76, 61, 25, 0.12); color: #4C3D19; border: 1.5px solid rgba(76,61,25,0.3); }
+.result-segregating { background: rgba(136,144,99,0.15); color: #889063; border: 1.5px solid rgba(136,144,99,0.4); }
+
+/* ── Chart area ──────────────────────────────────────────────────── */
+.chart-area {
+    flex: 1;
+    min-height: 0;
+    background: #EDE0CC;
+    border: 1.5px solid #CFBB99;
+    border-radius: 14px;
+    padding: 12px 8px 4px;
+    margin-bottom: 16px;
+}
+
+.chart-empty {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.chart-empty-icon {
+    font-size: 48px;
+    color: #CFBB99;
+    line-height: 1;
+    transform: rotate(90deg);
+}
+
+.chart-empty-text {
+    font-size: 13px;
+    color: #CFBB99;
+    font-style: italic;
+}
+
+/* ── Custom chart tooltip ────────────────────────────────────────── */
+.chart-tooltip {
+    background: #4C3D19;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-family: Georgia, serif;
+}
+
+.chart-tooltip-gen {
+    font-size: 11px;
+    color: #CFBB99;
+    margin-bottom: 2px;
+}
+
+.chart-tooltip-freq {
+    font-size: 14px;
+    font-weight: 700;
+    color: #E5D7C4;
+}
+
+/* ── Result bar ──────────────────────────────────────────────────── */
+.result-bar {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.5;
+    flex-shrink: 0;
+}
+
+.result-bar.result-fixed       { background: rgba(53,64,36,0.1);   color: #354024; border: 1px solid rgba(53,64,36,0.2); }
+.result-bar.result-lost        { background: rgba(76,61,25,0.1);   color: #4C3D19; border: 1px solid rgba(76,61,25,0.2); }
+.result-bar.result-segregating { background: rgba(136,144,99,0.1); color: #889063; border: 1px solid rgba(136,144,99,0.3); }
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; }
+    .panel-left { border-right: none; border-bottom: 2px solid #CFBB99; }
+    .panel-right { min-height: 70vh; }
+}
