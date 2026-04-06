@@ -53,19 +53,12 @@ export default function GeneticDrift() {
                         value={populationSize} min={MIN_POPULATION} max={MAX_POPULATION}
                         onChange={e => setPopulationSize(Number(e.target.value))}
                     />
-                    <BottleneckFunnel populationSize={populationSize} />
+                    <BottleneckFunnel populationSize={populationSize} alleleFreq={alleleFreq} />
                     <SliderRow
                         label="Generations"
                         tooltip="How many generations to simulate. If the allele reaches frequency 0 or 1 (fixation or loss), the simulation stops early."
                         value={numGenerations} min={MIN_GENERATIONS} max={MAX_GENERATIONS}
                         onChange={e => setNumGenerations(Number(e.target.value))}
-                    />
-                    <SliderRow
-                        label="Initial allele frequency"
-                        tooltip="Starting proportion carrying this allele (p₀). At 0.5, the allele starts at equal footing. Rare alleles (near 0) are more likely to be lost by drift alone."
-                        value={alleleFreq} format={v => v.toFixed(2)}
-                        min={0.01} max={0.99} step={0.01}
-                        onChange={e => setAlleleFreq(Number(e.target.value))}
                     />
                     <div className="run-btn-row">
                         <button className="run-btn" onClick={run} disabled={isRunning}>
@@ -98,7 +91,12 @@ export default function GeneticDrift() {
                 </div>
 
                 <div className="chart-area">
-                    <ChartView runs={runs} latestRun={latestRun} />
+                    <ChartView
+                        runs={runs} latestRun={latestRun}
+                        numGenerations={numGenerations}
+                        alleleFreq={alleleFreq}
+                        onAlleleFreqChange={setAlleleFreq}
+                    />
                 </div>
 
                 {latestRun && (

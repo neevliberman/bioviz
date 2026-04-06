@@ -22,7 +22,23 @@ html, body, #root {
     flex-direction: column;
     height: 100vh;
     overflow-y: auto;
+    position: relative;
+    z-index: 2;
 }
+
+/* Parchment grain on left panel */
+.panel-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+}
+
+.panel-left > * { position: relative; z-index: 1; }
 
 .panel-header {
     padding: 24px 28px 20px;
@@ -40,10 +56,10 @@ html, body, #root {
 .panel-header-top > div { flex: 1; min-width: 0; }
 
 .panel-eyebrow {
-    font-size: 9px;
+    font-size: 10.5px;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: #889063;
+    letter-spacing: 0.14em;
+    color: #6B7A40;
     margin-bottom: 6px;
     font-family: Georgia, serif;
 }
@@ -59,9 +75,9 @@ html, body, #root {
 }
 
 .panel-desc {
-    font-size: 12px;
-    color: #889063;
-    line-height: 1.6;
+    font-size: 12.5px;
+    color: #7A8A50;
+    line-height: 1.65;
     font-style: italic;
 }
 
@@ -83,8 +99,8 @@ html, body, #root {
 }
 
 .slider-label {
-    font-size: 12px;
-    color: #4C3D19;
+    font-size: 13px;
+    color: #3D3010;
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -112,12 +128,12 @@ html, body, #root {
 
 .slider-value.editable::after {
     content: '✎';
-    font-size: 11px;
-    color: #CFBB99;
+    font-size: 14px;
+    color: #A89570;
     transition: color 0.15s;
     line-height: 1;
     position: relative;
-    top: 1px;
+    top: 0px;
 }
 
 .slider-value.editable:hover { color: #4C3D19; }
@@ -143,30 +159,73 @@ html, body, #root {
 
 .slider-input {
     width: 100%;
-    accent-color: #354024;
+    -webkit-appearance: none;
+    appearance: none;
     height: 4px;
     cursor: pointer;
+    background: #354024;
+    border-radius: 2px;
+    outline: none;
+}
+
+.slider-input::-webkit-slider-runnable-track {
+    height: 4px;
+    background: #354024;
+    border-radius: 2px;
+}
+
+.slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #5C6B3A;
+    border: 2.5px solid #E5D7C4;
+    margin-top: -7px;
+    cursor: pointer;
+    box-shadow: none;
+    transition: background 0.15s;
+}
+
+.slider-input::-webkit-slider-thumb:hover {
+    background: #354024;
+}
+
+.slider-input::-moz-range-track {
+    height: 4px;
+    background: #354024;
+    border-radius: 2px;
+    border: none;
+}
+
+.slider-input::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #5C6B3A;
+    border: 2.5px solid #E5D7C4;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.slider-input::-moz-range-thumb:hover {
+    background: #354024;
 }
 
 .slider-range-labels {
     display: flex;
     justify-content: space-between;
-    margin-top: 3px;
-    font-size: 9px;
-    color: #CFBB99;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #7A6B48;
     font-family: Georgia, serif;
 }
 
+/* Rotation now handled by JS requestAnimationFrame for true 3D depth */
 .dna-helix {
     flex-shrink: 0;
-    opacity: 0.9;
-    animation: helixSpin 12s linear infinite;
-    transform-origin: center;
-}
-
-@keyframes helixSpin {
-    0%   { transform: rotateY(0deg); }
-    100% { transform: rotateY(360deg); }
+    opacity: 0.95;
 }
 
 .bottleneck-wrap {
@@ -182,10 +241,10 @@ html, body, #root {
 }
 
 .bottleneck-label {
-    font-size: 9px;
+    font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #889063;
+    color: #6B7A40;
     font-family: Georgia, serif;
 }
 
@@ -193,10 +252,36 @@ html, body, #root {
     font-size: 11px;
     font-weight: 700;
     font-family: Georgia, serif;
-    transition: color 0.3s;
+    color: #4C3D19;
 }
 
 .bottleneck-svg { display: block; border-radius: 8px; overflow: hidden; }
+
+.allele-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: #4C5A2A;
+    font-family: Georgia, serif;
+}
+
+.allele-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.allele-legend-sep { color: #CFBB99; }
+
+.allele-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
 
 .run-btn-row {
     display: flex;
@@ -251,11 +336,11 @@ html, body, #root {
 }
 
 .stats-title {
-    font-size: 9px;
+    font-size: 10.5px;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: #889063;
-    margin-bottom: 10px;
+    letter-spacing: 0.14em;
+    color: #6B7A40;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -268,28 +353,29 @@ html, body, #root {
 }
 
 .stat {
-    background: #F2E8D9;
-    border: 1px solid #CFBB99;
+    background: #EEE2CE;
+    border: 1.5px solid #BBA880;
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 11px 13px;
 }
 
 .stat-label {
-    font-size: 10px;
-    color: #6B5B3E;
+    font-size: 11px;
+    color: #5C4A28;
     line-height: 1.4;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     font-style: italic;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 4px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    white-space: nowrap;
 }
 
 .stat-value {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
-    color: #4C3D19;
+    color: #3D2E0E;
     font-family: Georgia, serif;
 }
 
@@ -353,9 +439,23 @@ html, body, #root {
     inset: 0;
     pointer-events: none;
     z-index: 0;
-    opacity: 0.045;
+    opacity: 0.07;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 160px 160px;
+}
+
+/* Sage fern watermark behind chart area */
+.panel-right::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.18;
+    background-image: url('/ferns.svg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
 }
 
 /* Ensure children stack above the grain */
@@ -378,8 +478,8 @@ html, body, #root {
 }
 
 .chart-subtitle {
-    font-size: 11px;
-    color: #889063;
+    font-size: 12px;
+    color: #6B7A40;
     font-style: italic;
     line-height: 1.5;
 }
@@ -443,9 +543,9 @@ html, body, #root {
 .chart-tooltip-freq { font-size: 14px; font-weight: 700; color: #E5D7C4; }
 
 .result-bar {
-    padding: 10px 18px;
+    padding: 11px 20px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-style: italic;
     line-height: 1.5;
     flex-shrink: 0;
